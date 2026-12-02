@@ -513,6 +513,56 @@ window.FAVORITE_FINDS = [
     height: 800,
     alt: "Text graphic for the Tonka Steel Classics Mighty Dump Truck, with the line: the classic yellow Tonka dump truck for the sandbox."
   },
+  {
+    num: 51,
+    name: "Crayola Washable Kids Paint Set, 12 Count",
+    blurb: "12 two-ounce bottles of washable kids' paint: six classic colors and six with glitter, for ages 3 and up.",
+    url: "https://www.amazon.com/dp/B07BYWS5XW?tag=billmills-20",
+    image: "../images/finds/51-crayola-washable-kids-paint.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for Crayola Washable Kids Paint Set, 12 Count, with the line: six classic colors and six with glitter, for ages 3 and up."
+  },
+  {
+    num: 52,
+    name: "Pyrex Essentials 3-Piece Glass Mixing Bowls",
+    blurb: "A 1-quart, 1.5-quart, and 2.5-quart glass mixing bowl that nest for storage and go in the microwave or dishwasher.",
+    url: "https://www.amazon.com/dp/B00LGLHUA0?tag=billmills-20",
+    image: "../images/finds/52-pyrex-essentials-mixing-bowls.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for Pyrex Essentials 3-Piece Glass Mixing Bowls, with the line: 1-quart, 1.5-quart, and 2.5-quart bowls that nest in the cupboard."
+  },
+  {
+    num: 53,
+    name: "Simple Houseware 4-Pocket Over-Door Organizer",
+    blurb: "Four clear-window fabric pockets that hang over a standard door or closet rod, no tools needed.",
+    url: "https://www.amazon.com/dp/B07MHWMCPD?tag=billmills-20",
+    image: "../images/finds/53-simple-houseware-over-door-organizer.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for Simple Houseware 4-Pocket Over-Door Organizer, with the line: clear-window pockets that hang over a door or closet rod."
+  },
+  {
+    num: 54,
+    name: "Scotch Thermal Laminator TL901X",
+    blurb: "A compact thermal laminator for letter-size pages up to 9 inches wide, with two pouches included.",
+    url: "https://www.amazon.com/dp/B0010JEJPC?tag=billmills-20",
+    image: "../images/finds/54-scotch-thermal-laminator.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for Scotch Thermal Laminator TL901X, with the line: laminate letter-size pages up to 9 inches wide."
+  },
+  {
+    num: 55,
+    name: "Fiskars 5-Inch Blunt-Tip Kids Scissors",
+    blurb: "Blunt-tip scissors for kids ages 4 and up, with a handle sized for smaller hands. Color may vary.",
+    url: "https://www.amazon.com/dp/B00005BZRZ?tag=billmills-20",
+    image: "../images/finds/55-fiskars-blunt-tip-kids-scissors.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for Fiskars 5-Inch Blunt-Tip Kids Scissors, with the line: a blunt tip and a handle sized for kids ages 4 and up."
+  },
 ];
 
 window.EARLIER_FINDS = [
