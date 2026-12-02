@@ -563,6 +563,56 @@ window.FAVORITE_FINDS = [
     height: 800,
     alt: "Text graphic for Fiskars 5-Inch Blunt-Tip Kids Scissors, with the line: a blunt tip and a handle sized for kids ages 4 and up."
   },
+  {
+    num: 56,
+    name: "The Complete Illustrated Children's Bible",
+    blurb: "287 illustrated Bible stories from Genesis to Revelation, written for ages 5 to 8.",
+    url: "https://www.amazon.com/dp/0736962131?tag=billmills-20",
+    image: "../images/finds/56-complete-illustrated-childrens-bible.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for The Complete Illustrated Children's Bible, with the line: 287 stories from Genesis to Revelation, made for ages 5 to 8."
+  },
+  {
+    num: 57,
+    name: "VTech Drop and Go Dump Truck",
+    blurb: "A push-along toddler dump truck with drop-in rocks, a tipping bucket, and buttons that play songs. Ages 6 months to 3 years.",
+    url: "https://www.amazon.com/dp/B00Y53V7XM?tag=billmills-20",
+    image: "../images/finds/57-vtech-drop-and-go-dump-truck.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for VTech Drop and Go Dump Truck, with the line: drop the rocks in, push it along, tip the bucket, start again."
+  },
+  {
+    num: 58,
+    name: "Amazon Basics Emergency Escape Tool, 2-Pack",
+    blurb: "Window hammer and seat-belt cutter with a storage bracket, two per pack. Per the listing, the hammer doesn't work on laminated glass.",
+    url: "https://www.amazon.com/dp/B073JCMTW2?tag=billmills-20",
+    image: "../images/finds/58-amazon-basics-emergency-escape-tool.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for Amazon Basics Emergency Escape Tool, 2-Pack, with the line: a window hammer and seat-belt cutter for the console or door pocket."
+  },
+  {
+    num: 59,
+    name: "Vtopmart Stackable Storage Drawers, 4-Pack",
+    blurb: "Four clear, stackable pull-out drawers (about 12 x 7.5 x 7 inches each) for the pantry, cabinets, or under the sink.",
+    url: "https://www.amazon.com/dp/B0BZCTXKPZ?tag=billmills-20",
+    image: "../images/finds/59-vtopmart-stackable-storage-drawers.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for Vtopmart Stackable Storage Drawers, 4-Pack, with the line: clear pull-out drawers for the pantry, closet, or under the sink."
+  },
+  {
+    num: 60,
+    name: "Clever Fox Budget Planner Stickers",
+    blurb: "A book of 1,030+ budget stickers for marking bills, savings, and expenses in a planner or printable budget pages.",
+    url: "https://www.amazon.com/dp/B083ZFRL46?tag=billmills-20",
+    image: "../images/finds/60-clever-fox-budget-planner-stickers.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for Clever Fox Budget Planner Stickers, with the line: 1030+ stickers for tracking bills, savings, and expenses."
+  },
 ];
 
 window.EARLIER_FINDS = [
