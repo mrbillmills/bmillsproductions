@@ -613,6 +613,56 @@ window.FAVORITE_FINDS = [
     height: 800,
     alt: "Text graphic for Clever Fox Budget Planner Stickers, with the line: 1030+ stickers for tracking bills, savings, and expenses."
   },
+  {
+    num: 61,
+    name: "The Big Picture Story Bible",
+    blurb: "The Bible told as one connected story from Genesis to Revelation, in simple words with illustrations.",
+    url: "https://www.amazon.com/dp/1433543117?tag=billmills-20",
+    image: "../images/finds/61-big-picture-story-bible.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for The Big Picture Story Bible, with the line: one connected story from Genesis to Revelation, told in simple words with illustrations."
+  },
+  {
+    num: 62,
+    name: "Melissa & Doug Wooden Car Carrier",
+    blurb: "A wooden truck with a two-level ramp and four wooden cars to load, haul, and deliver. Ages 3 and up.",
+    url: "https://www.amazon.com/dp/B0037UT3E4?tag=billmills-20",
+    image: "../images/finds/62-melissa-doug-car-carrier.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for Melissa & Doug Wooden Car Carrier, with the line: a wooden truck with a two-level ramp and four cars to load and deliver."
+  },
+  {
+    num: 63,
+    name: "Mod Podge Matte, 8 oz",
+    blurb: "Glue, sealer, and finish in one bottle for decoupage and paper, wood, and fabric crafts. Dries clear with a matte look.",
+    url: "https://www.amazon.com/dp/B000HWY6EM?tag=billmills-20",
+    image: "../images/finds/63-mod-podge-matte.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for Mod Podge Matte, with the line: glue, sealer, and finish in one bottle for decoupage, paper, wood, and fabric crafts."
+  },
+  {
+    num: 64,
+    name: "Mr. Sketch Scented Markers, 12 Count",
+    blurb: "Twelve chisel-tip markers, each with its own scent, with thick barrels for small hands. Ages 3 and up.",
+    url: "https://www.amazon.com/dp/B00006IFH0?tag=billmills-20",
+    image: "../images/finds/64-mr-sketch-scented-markers.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for Mr. Sketch Scented Markers, 12 Count, with the line: twelve different scents with chisel tips for bold coloring."
+  },
+  {
+    num: 65,
+    name: "Nordic Ware Naturals Half Sheet Pans, 2-Pack",
+    blurb: "Two aluminum half sheet pans with galvanized steel rims for cookies, sheet-pan dinners, and roasting. Hand wash recommended.",
+    url: "https://www.amazon.com/dp/B0049C2S32?tag=billmills-20",
+    image: "../images/finds/65-nordic-ware-half-sheet-2-pack.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for Nordic Ware Naturals Half Sheet Pans, 2-Pack, with the line: aluminum half sheet pans with steel-reinforced rims for baking and roasting."
+  },
 ];
 
 window.EARLIER_FINDS = [
