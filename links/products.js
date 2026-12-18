@@ -663,6 +663,16 @@ window.FAVORITE_FINDS = [
     height: 800,
     alt: "Text graphic for Nordic Ware Naturals Half Sheet Pans, 2-Pack, with the line: aluminum half sheet pans with steel-reinforced rims for baking and roasting."
   },
+  {
+    num: 66,
+    name: "Rubbermaid Brilliance Pantry Containers, 8-Piece",
+    blurb: "Four clear, stackable pantry canisters with latched lids for flour, sugar, pasta, and cereal.",
+    url: "https://www.amazon.com/dp/B076N6DLFJ?tag=billmills-20",
+    image: "../images/finds/66-rubbermaid-brilliance-pantry.png",
+    width: 800,
+    height: 800,
+    alt: "Text graphic for Rubbermaid Brilliance Pantry Containers, 8-Piece, with the line: Clear, stackable canisters with latched lids for flour, sugar, and other pantry staples."
+  },
 ];
 
 window.EARLIER_FINDS = [
