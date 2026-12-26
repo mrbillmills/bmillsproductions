@@ -4907,5 +4907,235 @@
       }
     }
   </style>
+
+  <div class="product-preview" id="product-preview" hidden>
+    <div class="product-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="product-preview-title">
+      <button type="button" class="product-preview-close" aria-label="Close preview">&times;</button>
+      <div class="product-preview-stage">
+        <img id="product-preview-image" alt="">
+      </div>
+      <div class="product-preview-copy">
+        <p class="product-preview-hint">Tap the image to zoom in or out.</p>
+        <p class="product-preview-meta" id="product-preview-meta"></p>
+        <h2 id="product-preview-title"></h2>
+        <p class="product-preview-byline" id="product-preview-byline" hidden></p>
+        <p class="product-preview-desc" id="product-preview-desc" hidden></p>
+        <p class="price product-preview-price" id="product-preview-price" hidden></p>
+        <div class="product-preview-actions" id="product-preview-actions"></div>
+        <span class="paid-link product-preview-paid" id="product-preview-paid" hidden></span>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var modal = document.getElementById("product-preview");
+    if (!modal) return;
+    var dialog = modal.querySelector(".product-preview-dialog");
+    var stage = modal.querySelector(".product-preview-stage");
+    var image = document.getElementById("product-preview-image");
+    var metaEl = document.getElementById("product-preview-meta");
+    var titleEl = document.getElementById("product-preview-title");
+    var bylineEl = document.getElementById("product-preview-byline");
+    var descEl = document.getElementById("product-preview-desc");
+    var priceEl = document.getElementById("product-preview-price");
+    var actionsEl = document.getElementById("product-preview-actions");
+    var paidEl = document.getElementById("product-preview-paid");
+    var closeBtn = modal.querySelector(".product-preview-close");
+    var lastFocus = null;
+    var activeCard = null;
+    var scrollY = 0;
+
+    function textOf(el) {
+      return el ? el.textContent.replace(/\s+/g, " ").trim() : "";
+    }
+
+    function setOptional(el, value) {
+      if (value) {
+        el.textContent = value;
+        el.hidden = false;
+      } else {
+        el.textContent = "";
+        el.hidden = true;
+      }
+    }
+
+    function productImage(card, clicked) {
+      if (clicked && clicked.tagName === "IMG") return clicked;
+      return card.querySelector(".card-media img, .feature-cover img, img");
+    }
+
+    function descriptionOf(card) {
+      var blurb = card.querySelector(".card-blurb");
+      if (blurb) return textOf(blurb);
+      var copy = card.querySelector(".feature-copy");
+      if (!copy) return "";
+      var paras = copy.querySelectorAll(":scope > p");
+      for (var i = 0; i < paras.length; i++) {
+        var p = paras[i];
+        if (p.classList.contains("eyebrow") || p.classList.contains("byline") || p.classList.contains("price")) continue;
+        var t = textOf(p);
+        if (t) return t;
+      }
+      return "";
+    }
+
+    function copyButtonLook(from, to) {
+      if (!from || !to) return;
+      var cs = window.getComputedStyle(from);
+      to.style.background = cs.backgroundColor;
+      to.style.color = cs.color;
+      to.style.borderRadius = cs.borderRadius;
+      to.style.fontFamily = cs.fontFamily;
+      to.style.fontWeight = cs.fontWeight;
+      to.style.boxShadow = cs.boxShadow;
+      to.style.border = cs.border;
+    }
+
+    function addLink(source) {
+      var a = document.createElement("a");
+      a.className = "btn btn-primary";
+      a.href = source.getAttribute("href");
+      a.target = source.getAttribute("target") || "_blank";
+      a.rel = source.getAttribute("rel") || "noopener";
+      a.textContent = textOf(source);
+      copyButtonLook(source, a);
+      actionsEl.appendChild(a);
+    }
+
+    function fillActions(card) {
+      actionsEl.textContent = "";
+      var links = card.querySelectorAll("a");
+      for (var i = 0; i < links.length; i++) {
+        var link = links[i];
+        if (link.classList.contains("payhip-buy-button") || link.getAttribute("data-product")) {
+          var buy = document.createElement("button");
+          buy.type = "button";
+          buy.className = "btn btn-primary product-preview-buy";
+          buy.textContent = textOf(link) || "Buy Now";
+          buy.setAttribute("data-preview-buy", "1");
+          copyButtonLook(link, buy);
+          actionsEl.appendChild(buy);
+        } else if (link.getAttribute("href")) {
+          addLink(link);
+        }
+      }
+    }
+
+    function openPreview(card, clicked) {
+      var img = productImage(card, clicked);
+      if (!img) return;
+      activeCard = card;
+      lastFocus = document.activeElement;
+      image.src = img.currentSrc || img.src;
+      image.alt = img.getAttribute("alt") || "";
+      stage.classList.remove("is-zoomed");
+      stage.scrollTop = 0;
+      stage.scrollLeft = 0;
+
+      var meta = card.querySelector(".card-meta, .feature-copy .eyebrow");
+      setOptional(metaEl, textOf(meta));
+      titleEl.textContent = textOf(card.querySelector("h3"));
+      setOptional(bylineEl, textOf(card.querySelector(".byline")));
+      setOptional(descEl, descriptionOf(card));
+      setOptional(priceEl, textOf(card.querySelector(".price")));
+      fillActions(card);
+      setOptional(paidEl, textOf(card.querySelector(".paid-link")));
+
+      scrollY = window.scrollY || window.pageYOffset || 0;
+      document.body.classList.add("preview-locked");
+      modal.hidden = false;
+      closeBtn.focus();
+    }
+
+    function closePreview() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      stage.classList.remove("is-zoomed");
+      document.body.classList.remove("preview-locked");
+      window.scrollTo(0, scrollY);
+      activeCard = null;
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    }
+
+    function triggerBuy() {
+      var card = activeCard;
+      if (!card) return;
+      var source = card.querySelector("a.payhip-buy-button, a[data-product]");
+      closePreview();
+      if (!source) return;
+      source.click();
+    }
+
+    function markOpeners() {
+      var cards = document.querySelectorAll("article.card, article.feature");
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        var targets = card.querySelectorAll("h3, .card-media img, .feature-cover img, .feature-samples img");
+        for (var j = 0; j < targets.length; j++) {
+          var el = targets[j];
+          el.classList.add("preview-openable");
+          if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+          if (el.tagName === "IMG") el.setAttribute("role", "button");
+        }
+      }
+    }
+
+    function openerFromEvent(target) {
+      if (!target || !target.closest) return null;
+      if (target.closest("a, button")) return null;
+      var card = target.closest("article.card, article.feature");
+      if (!card) return null;
+      var hit = target.closest("h3, img");
+      if (!hit || !card.contains(hit)) return null;
+      if (hit.tagName === "IMG" || hit.tagName === "H3") return { card: card, hit: hit };
+      return null;
+    }
+
+    document.addEventListener("click", function (event) {
+      if (!modal.hidden && event.target === modal) {
+        closePreview();
+        return;
+      }
+      var opener = openerFromEvent(event.target);
+      if (!opener) return;
+      event.preventDefault();
+      openPreview(opener.card, opener.hit);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (!modal.hidden && event.key === "Escape") {
+        event.preventDefault();
+        closePreview();
+        return;
+      }
+      if (modal.hidden && (event.key === "Enter" || event.key === " ")) {
+        var opener = openerFromEvent(event.target);
+        if (!opener) return;
+        event.preventDefault();
+        openPreview(opener.card, opener.hit);
+      }
+    });
+
+    closeBtn.addEventListener("click", function (event) {
+      event.preventDefault();
+      closePreview();
+    });
+
+    image.addEventListener("click", function (event) {
+      event.stopPropagation();
+      stage.classList.toggle("is-zoomed");
+    });
+
+    actionsEl.addEventListener("click", function (event) {
+      var buy = event.target.closest("[data-preview-buy]");
+      if (!buy) return;
+      event.preventDefault();
+      triggerBuy();
+    });
+
+    markOpeners();
+  })();
+  </script>
+
 </body>
 </html>
