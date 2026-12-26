@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <title>BMillsProductions — Printables, Planners &amp; Coloring Books</title>
   <meta name="description" content="BMillsProductions is the home of BMillsProductions money planners and B.E. Mills coloring books. Digital downloads can be bought here, and the paperback coloring books are on Amazon.">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261225d">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F3348'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia' font-size='22' font-weight='700' fill='%23F7F1E8'%3EBM%3C/text%3E%3C/svg%3E">
   <link rel="canonical" href="https://bmillsproductions.com/">
   <meta property="og:title" content="BMillsProductions — Printables, Planners &amp; Coloring Books">
@@ -5069,14 +5069,23 @@
     function markOpeners() {
       var cards = document.querySelectorAll("article.card, article.feature");
       for (var i = 0; i < cards.length; i++) {
-        var card = cards[i];
-        var targets = card.querySelectorAll("h3, .card-media img, .feature-cover img, .feature-samples img");
-        for (var j = 0; j < targets.length; j++) {
-          var el = targets[j];
-          el.classList.add("preview-openable");
-          if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
-          if (el.tagName === "IMG") el.setAttribute("role", "button");
-        }
+        (function (card) {
+          card.style.cursor = "pointer";
+          card.addEventListener("click", function (event) {
+            if (!event.target || !event.target.closest) return;
+            if (event.target.closest("a, button")) return;
+            var hitImg = event.target.closest("img");
+            event.preventDefault();
+            openPreview(card, hitImg || card);
+          });
+          var targets = card.querySelectorAll("h3, .card-media img, .feature-cover img, .feature-samples img");
+          for (var j = 0; j < targets.length; j++) {
+            var el = targets[j];
+            el.classList.add("preview-openable");
+            if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+            if (el.tagName === "IMG") el.setAttribute("role", "button");
+          }
+        })(cards[i]);
       }
     }
 
@@ -5085,21 +5094,14 @@
       if (target.closest("a, button")) return null;
       var card = target.closest("article.card, article.feature");
       if (!card) return null;
-      var hit = target.closest("h3, img");
-      if (!hit || !card.contains(hit)) return null;
-      if (hit.tagName === "IMG" || hit.tagName === "H3") return { card: card, hit: hit };
-      return null;
+      var hit = target.closest("img");
+      return { card: card, hit: hit || card };
     }
 
-    document.addEventListener("click", function (event) {
+    modal.addEventListener("click", function (event) {
       if (!modal.hidden && event.target === modal) {
         closePreview();
-        return;
       }
-      var opener = openerFromEvent(event.target);
-      if (!opener) return;
-      event.preventDefault();
-      openPreview(opener.card, opener.hit);
     });
 
     document.addEventListener("keydown", function (event) {
