@@ -99,6 +99,7 @@
                   <a class="btn btn-primary payhip-buy-button" href="https://payhip.com/b/4t5UA" data-theme="green" data-product="4t5UA">Buy Now</a>
                   <a class="btn btn-primary" href="https://www.etsy.com/listing/4623444133/printable-bible-coloring-book-for-kids" target="_blank" rel="noopener noreferrer">View on Etsy</a>
                 </div>
+              <a class="btn btn-primary paperback-amazon" href="https://www.amazon.com/dp/B0HTS7TH41" target="_blank" rel="noopener noreferrer" aria-label="Buy paperback of Book 1 on Amazon">Paperback on Amazon</a>
             </div>
           </article>
 
@@ -120,6 +121,7 @@
                   <a class="btn btn-primary payhip-buy-button" href="https://payhip.com/b/iZ4YC" data-theme="green" data-product="iZ4YC">Buy Now</a>
                   <a class="btn btn-primary" href="https://www.etsy.com/listing/4626462659/printable-bible-coloring-book-for-kids" target="_blank" rel="noopener noreferrer">View on Etsy</a>
                 </div>
+              <a class="btn btn-primary paperback-amazon" href="https://www.amazon.com/dp/B0HTVHL642" target="_blank" rel="noopener noreferrer" aria-label="Buy paperback of Book 2 on Amazon">Paperback on Amazon</a>
             </div>
           </article>
 
@@ -141,6 +143,7 @@
                   <a class="btn btn-primary payhip-buy-button" href="https://payhip.com/b/suYod" data-theme="green" data-product="suYod">Buy Now</a>
                   <a class="btn btn-primary" href="https://www.etsy.com/listing/4633424496/kids-bible-story-coloring-book-3-joseph" target="_blank" rel="noopener noreferrer">View on Etsy</a>
                 </div>
+              <a class="btn btn-primary paperback-amazon" href="https://www.amazon.com/dp/B0HV1T1P8X" target="_blank" rel="noopener noreferrer" aria-label="Buy paperback of Book 3 on Amazon">Paperback on Amazon</a>
             </div>
           </article>
 
@@ -162,6 +165,7 @@
                   <a class="btn btn-primary payhip-buy-button" href="https://payhip.com/b/shqID" data-theme="green" data-product="shqID">Buy Now</a>
                   <a class="btn btn-primary" href="https://www.etsy.com/listing/4632974870/kids-bible-story-coloring-book-4-moses" target="_blank" rel="noopener noreferrer">View on Etsy</a>
                 </div>
+              <a class="btn btn-primary paperback-amazon" href="https://www.amazon.com/dp/B0HV1F382H" target="_blank" rel="noopener noreferrer" aria-label="Buy paperback of Book 4 on Amazon">Paperback on Amazon</a>
             </div>
           </article>
 
@@ -501,6 +505,27 @@
       text-align: center;
       padding-left: 0.45rem;
       padding-right: 0.45rem;
+    }
+    .paperback-amazon {
+      display: flex;
+      box-sizing: border-box;
+      width: 100%;
+      margin-top: 8px;
+      text-align: center;
+      white-space: normal;
+    }
+    @media (max-width: 720px) {
+      .paperback-amazon {
+        font-size: 11px;
+        padding: 8px 3px;
+        line-height: 1.15;
+      }
+      .product-preview-actions:has(> :nth-child(3)) {
+        flex-wrap: wrap;
+      }
+      .product-preview-actions:has(> :nth-child(3)) > :nth-child(3) {
+        flex: 1 0 100%;
+      }
     }
     .offer .dual-buy {
       margin-top: 0.35rem;
